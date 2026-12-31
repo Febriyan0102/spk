@@ -33,26 +33,44 @@ export default function AppNav() {
                             </Link>
                             {user.role === 'admin' && (
                                 <>
-                                    <Link href="/employees" className="text-slate-600 hover:text-slate-900">
+                                    <Link
+                                        href="/employees"
+                                        className="text-slate-600 hover:text-slate-900"
+                                    >
                                         Karyawan
                                     </Link>
-                                    <Link href="/criteria" className="text-slate-600 hover:text-slate-900">
+                                    <Link
+                                        href="/criteria"
+                                        className="text-slate-600 hover:text-slate-900"
+                                    >
                                         Kriteria
                                     </Link>
-                                    <Link href="/periods" className="text-slate-600 hover:text-slate-900">
+                                    <Link
+                                        href="/periods"
+                                        className="text-slate-600 hover:text-slate-900"
+                                    >
                                         Periode
                                     </Link>
-                                    <Link href="/users" className="text-slate-600 hover:text-slate-900">
+                                    <Link
+                                        href="/users"
+                                        className="text-slate-600 hover:text-slate-900"
+                                    >
                                         Pengguna
                                     </Link>
                                 </>
                             )}
                             {user.role === 'penilai' && (
-                                <Link href="/assessments" className="text-slate-600 hover:text-slate-900">
+                                <Link
+                                    href="/assessments"
+                                    className="text-slate-600 hover:text-slate-900"
+                                >
                                     Penilaian
                                 </Link>
                             )}
-                            <Link href="/results" className="text-slate-600 hover:text-slate-900">
+                            <Link
+                                href="/results"
+                                className="text-slate-600 hover:text-slate-900"
+                            >
                                 Hasil SMART
                             </Link>
                         </div>

@@ -29,7 +29,10 @@ export default function Index({ employees }: { employees: Page<Employee> }) {
     const filtered = employees.data.filter((e) => {
         const q = query.trim().toLowerCase();
         if (!q) return true;
-        return e.name.toLowerCase().includes(q) || e.employee_code.toLowerCase().includes(q);
+        return (
+            e.name.toLowerCase().includes(q) ||
+            e.employee_code.toLowerCase().includes(q)
+        );
     });
 
     return (
@@ -63,9 +66,16 @@ export default function Index({ employees }: { employees: Page<Employee> }) {
 
                 <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
                             <tr>
-                                {['Kode', 'Nama', 'Jabatan', 'Cabang', 'Status', 'Aksi'].map((x) => (
+                                {[
+                                    'Kode',
+                                    'Nama',
+                                    'Jabatan',
+                                    'Cabang',
+                                    'Status',
+                                    'Aksi',
+                                ].map((x) => (
                                     <th key={x} className="px-4 py-3">
                                         {x}
                                     </th>
@@ -75,10 +85,18 @@ export default function Index({ employees }: { employees: Page<Employee> }) {
                         <tbody className="divide-y divide-zinc-100">
                             {filtered.map((e) => (
                                 <tr key={e.id} className="hover:bg-zinc-50">
-                                    <td className="px-4 py-3 font-mono text-xs text-zinc-500">{e.employee_code}</td>
-                                    <td className="px-4 py-3 font-medium text-zinc-900">{e.name}</td>
-                                    <td className="px-4 py-3 text-zinc-600">{e.position}</td>
-                                    <td className="px-4 py-3 text-zinc-600">{e.branch ?? '—'}</td>
+                                    <td className="px-4 py-3 font-mono text-xs text-zinc-500">
+                                        {e.employee_code}
+                                    </td>
+                                    <td className="px-4 py-3 font-medium text-zinc-900">
+                                        {e.name}
+                                    </td>
+                                    <td className="px-4 py-3 text-zinc-600">
+                                        {e.position}
+                                    </td>
+                                    <td className="px-4 py-3 text-zinc-600">
+                                        {e.branch ?? '—'}
+                                    </td>
                                     <td className="px-4 py-3">
                                         <span
                                             className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${
@@ -91,7 +109,10 @@ export default function Index({ employees }: { employees: Page<Employee> }) {
                                         </span>
                                     </td>
                                     <td className="space-x-3 px-4 py-3 text-xs font-medium">
-                                        <Link className="text-emerald-800 hover:underline" href={`/employees/${e.id}/edit`}>
+                                        <Link
+                                            className="text-emerald-800 hover:underline"
+                                            href={`/employees/${e.id}/edit`}
+                                        >
                                             Edit
                                         </Link>
                                         <button
@@ -106,7 +127,10 @@ export default function Index({ employees }: { employees: Page<Employee> }) {
                             ))}
                             {filtered.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="p-8 text-center text-xs text-zinc-500">
+                                    <td
+                                        colSpan={6}
+                                        className="p-8 text-center text-xs text-zinc-500"
+                                    >
                                         Belum ada data karyawan yang sesuai.
                                     </td>
                                 </tr>

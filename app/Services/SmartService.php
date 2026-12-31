@@ -8,9 +8,9 @@ use InvalidArgumentException;
 class SmartService
 {
     /**
-     * @param array<string, array<string, int|float|string>> $alternatives keyed by alternative ID, then criterion code
-     * @param array<string, array{weight:int|float|string, type?:'benefit'|'cost'}> $criteria keyed by criterion code
-     * @return array{criteria: array, alternatives: array}
+     * @param  array<int|string, array<string, int|float|string>>  $alternatives  keyed by alternative ID, then criterion code
+     * @param  array<string, array{weight:int|float|string, type?:string}>  $criteria  keyed by criterion code
+     * @return array{criteria: array<string, array{min: float, max: float, type: string}>, alternatives: array<int|string, array{utilities: array<string, float>, weighted_scores: array<string, float>, final_score: float, rank: int}>}
      */
     public function calculate(array $alternatives, array $criteria): array
     {

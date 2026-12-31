@@ -38,10 +38,14 @@ export default function Index({
 
     const handleSearch = (e: FormEvent) => {
         e.preventDefault();
-        router.get('/assessments', query.trim() ? { search: query.trim() } : {}, {
-            preserveState: true,
-            replace: true,
-        });
+        router.get(
+            '/assessments',
+            query.trim() ? { search: query.trim() } : {},
+            {
+                preserveState: true,
+                replace: true,
+            },
+        );
     };
 
     return (
@@ -69,7 +73,10 @@ export default function Index({
                     </>
                 }
             >
-                <form onSubmit={handleSearch} className="flex justify-end gap-2">
+                <form
+                    onSubmit={handleSearch}
+                    className="flex justify-end gap-2"
+                >
                     <div className="relative w-full sm:w-72">
                         <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
                         <input
@@ -84,9 +91,16 @@ export default function Index({
 
                 <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
                             <tr>
-                                {['Periode', 'Kode', 'Karyawan', 'Status', 'Tanggal', 'Aksi'].map((x) => (
+                                {[
+                                    'Periode',
+                                    'Kode',
+                                    'Karyawan',
+                                    'Status',
+                                    'Tanggal',
+                                    'Aksi',
+                                ].map((x) => (
                                     <th className="px-4 py-3" key={x}>
                                         {x}
                                     </th>
@@ -96,27 +110,44 @@ export default function Index({
                         <tbody className="divide-y divide-zinc-100">
                             {filtered.map((a) => (
                                 <tr className="hover:bg-zinc-50" key={a.id}>
-                                    <td className="px-4 py-3 text-xs text-zinc-600">{a.period.name}</td>
-                                    <td className="px-4 py-3 font-mono text-xs text-zinc-500">{a.employee.employee_code}</td>
-                                    <td className="px-4 py-3 font-medium text-zinc-900">{a.employee.name}</td>
+                                    <td className="px-4 py-3 text-xs text-zinc-600">
+                                        {a.period.name}
+                                    </td>
+                                    <td className="px-4 py-3 font-mono text-xs text-zinc-500">
+                                        {a.employee.employee_code}
+                                    </td>
+                                    <td className="px-4 py-3 font-medium text-zinc-900">
+                                        {a.employee.name}
+                                    </td>
                                     <td className="px-4 py-3">
                                         <span className="inline-flex rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800 ring-1 ring-emerald-200">
                                             {a.status}
                                         </span>
                                     </td>
-                                    <td className="px-4 py-3 text-xs tabular-nums text-zinc-600">
-                                        {a.assessed_at ? a.assessed_at.slice(0, 10) : '—'}
+                                    <td className="px-4 py-3 text-xs text-zinc-600 tabular-nums">
+                                        {a.assessed_at
+                                            ? a.assessed_at.slice(0, 10)
+                                            : '—'}
                                     </td>
                                     <td className="space-x-3 px-4 py-3 text-xs font-medium">
-                                        <Link className="text-amber-700 hover:underline" href={`/assessments/${a.id}/edit`}>
+                                        <Link
+                                            className="text-amber-700 hover:underline"
+                                            href={`/assessments/${a.id}/edit`}
+                                        >
                                             Edit
                                         </Link>
                                         <button
                                             type="button"
                                             className="text-rose-700 hover:underline"
                                             onClick={() => {
-                                                if (confirm('Hapus penilaian ini?')) {
-                                                    router.delete(`/assessments/${a.id}`);
+                                                if (
+                                                    confirm(
+                                                        'Hapus penilaian ini?',
+                                                    )
+                                                ) {
+                                                    router.delete(
+                                                        `/assessments/${a.id}`,
+                                                    );
                                                 }
                                             }}
                                         >
@@ -127,7 +158,10 @@ export default function Index({
                             ))}
                             {!filtered.length && (
                                 <tr>
-                                    <td colSpan={6} className="p-8 text-center text-xs text-zinc-500">
+                                    <td
+                                        colSpan={6}
+                                        className="p-8 text-center text-xs text-zinc-500"
+                                    >
                                         Belum ada penilaian yang sesuai.
                                     </td>
                                 </tr>

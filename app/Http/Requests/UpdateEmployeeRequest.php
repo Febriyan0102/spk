@@ -7,11 +7,16 @@ use Illuminate\Validation\Rule;
 
 class UpdateEmployeeRequest extends FormRequest
 {
-    public function authorize(): bool { return true; }
+    public function authorize(): bool
+    {
+        return true;
+    }
 
+    /** @return array<string, mixed> */
     public function rules(): array
     {
         $employee = $this->route('employee');
+
         return [
             'employee_code' => ['required', 'string', 'max:30', Rule::unique('employees', 'employee_code')->ignore($employee)],
             'name' => ['required', 'string', 'max:150'],

@@ -41,16 +41,25 @@ export default function FormPage({ user }: { user: UserData }) {
                     </Link>
                 }
             >
-                <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6">
+                <form
+                    onSubmit={submit}
+                    className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6"
+                >
                     <label className="block text-xs font-medium text-zinc-700">
                         Nama Lengkap
                         <input
                             required
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.name}
-                            onChange={(e) => form.setData('name', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('name', e.target.value)
+                            }
                         />
-                        {form.errors.name && <span className="mt-1 block text-xs text-red-600">{form.errors.name}</span>}
+                        {form.errors.name && (
+                            <span className="mt-1 block text-xs text-red-600">
+                                {form.errors.name}
+                            </span>
+                        )}
                     </label>
 
                     <label className="block text-xs font-medium text-zinc-700">
@@ -60,9 +69,15 @@ export default function FormPage({ user }: { user: UserData }) {
                             required
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.email}
-                            onChange={(e) => form.setData('email', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('email', e.target.value)
+                            }
                         />
-                        {form.errors.email && <span className="mt-1 block text-xs text-red-600">{form.errors.email}</span>}
+                        {form.errors.email && (
+                            <span className="mt-1 block text-xs text-red-600">
+                                {form.errors.email}
+                            </span>
+                        )}
                     </label>
 
                     <label className="block text-xs font-medium text-zinc-700">
@@ -70,26 +85,51 @@ export default function FormPage({ user }: { user: UserData }) {
                         <select
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.role}
-                            onChange={(e) => form.setData('role', e.target.value as 'admin' | 'penilai' | 'pimpinan')}
+                            onChange={(e) =>
+                                form.setData(
+                                    'role',
+                                    e.target.value as
+                                        | 'admin'
+                                        | 'penilai'
+                                        | 'pimpinan',
+                                )
+                            }
                         >
-                            <option value="admin">Admin (HRD / Personalia)</option>
-                            <option value="penilai">Penilai (Supervisor)</option>
-                            <option value="pimpinan">Pimpinan (Kepala Cabang)</option>
+                            <option value="admin">
+                                Admin (HRD / Personalia)
+                            </option>
+                            <option value="penilai">
+                                Penilai (Supervisor)
+                            </option>
+                            <option value="pimpinan">
+                                Pimpinan (Kepala Cabang)
+                            </option>
                         </select>
-                        {form.errors.role && <span className="mt-1 block text-xs text-red-600">{form.errors.role}</span>}
+                        {form.errors.role && (
+                            <span className="mt-1 block text-xs text-red-600">
+                                {form.errors.role}
+                            </span>
+                        )}
                     </label>
 
                     <label className="block text-xs font-medium text-zinc-700">
-                        Kata Sandi {user ? '(kosongkan jika tidak ingin mengubah)' : ''}
+                        Kata Sandi{' '}
+                        {user ? '(kosongkan jika tidak ingin mengubah)' : ''}
                         <input
                             type="password"
                             required={!user}
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.password}
-                            onChange={(e) => form.setData('password', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('password', e.target.value)
+                            }
                             placeholder="Minimal 6 karakter"
                         />
-                        {form.errors.password && <span className="mt-1 block text-xs text-red-600">{form.errors.password}</span>}
+                        {form.errors.password && (
+                            <span className="mt-1 block text-xs text-red-600">
+                                {form.errors.password}
+                            </span>
+                        )}
                     </label>
 
                     <button

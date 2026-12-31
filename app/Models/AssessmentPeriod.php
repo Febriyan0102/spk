@@ -14,6 +14,7 @@ class AssessmentPeriod extends Model
         return ['start_date' => 'date', 'end_date' => 'date'];
     }
 
+    /** @return HasMany<Assessment, $this> */
     public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);

@@ -52,7 +52,7 @@ class AssessmentImportController extends Controller
             'file' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:5120'],
         ]);
 
-        $period = AssessmentPeriod::query()->findOrFail($data['assessment_period_id']);
+        $period = AssessmentPeriod::query()->whereKey($data['assessment_period_id'])->firstOrFail();
         $imported = $this->importService->import(
             $period,
             $request->file('file')->getRealPath(),

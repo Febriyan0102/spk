@@ -20,7 +20,9 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
         name: criterion?.name ?? '',
         description: criterion?.description ?? '',
         weight: criterion?.weight ?? '',
-        attribute_type: (criterion?.attribute_type ?? 'benefit') as 'benefit' | 'cost',
+        attribute_type: (criterion?.attribute_type ?? 'benefit') as
+            | 'benefit'
+            | 'cost',
         measurement_unit: criterion?.measurement_unit ?? '',
         sort_order: criterion?.sort_order ?? 0,
         is_active: criterion?.is_active ?? true,
@@ -50,7 +52,10 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
                     </Link>
                 }
             >
-                <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6">
+                <form
+                    onSubmit={submit}
+                    className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6"
+                >
                     {(
                         [
                             ['code', 'Kode Kriteria'],
@@ -60,16 +65,29 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
                             ['sort_order', 'Urutan'],
                         ] as const
                     ).map(([key, label]) => (
-                        <label key={key} className="block text-xs font-medium text-zinc-700">
+                        <label
+                            key={key}
+                            className="block text-xs font-medium text-zinc-700"
+                        >
                             {label}
                             <input
-                                type={key === 'weight' || key === 'sort_order' ? 'number' : 'text'}
+                                type={
+                                    key === 'weight' || key === 'sort_order'
+                                        ? 'number'
+                                        : 'text'
+                                }
                                 step={key === 'weight' ? '0.01' : '1'}
                                 className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                                 value={form.data[key]}
-                                onChange={(e) => form.setData(key, e.target.value as never)}
+                                onChange={(e) =>
+                                    form.setData(key, e.target.value as never)
+                                }
                             />
-                            {form.errors[key] && <span className="mt-1 block text-xs text-red-600">{form.errors[key]}</span>}
+                            {form.errors[key] && (
+                                <span className="mt-1 block text-xs text-red-600">
+                                    {form.errors[key]}
+                                </span>
+                            )}
                         </label>
                     ))}
 
@@ -78,7 +96,9 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
                         <textarea
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.description}
-                            onChange={(e) => form.setData('description', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('description', e.target.value)
+                            }
                         />
                     </label>
 
@@ -87,7 +107,12 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
                         <select
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.attribute_type}
-                            onChange={(e) => form.setData('attribute_type', e.target.value as 'benefit' | 'cost')}
+                            onChange={(e) =>
+                                form.setData(
+                                    'attribute_type',
+                                    e.target.value as 'benefit' | 'cost',
+                                )
+                            }
                         >
                             <option value="benefit">Benefit</option>
                             <option value="cost">Cost</option>
@@ -99,7 +124,9 @@ export default function FormPage({ criterion }: { criterion: Criterion }) {
                             type="checkbox"
                             className="rounded border-zinc-300 text-emerald-800"
                             checked={form.data.is_active}
-                            onChange={(e) => form.setData('is_active', e.target.checked)}
+                            onChange={(e) =>
+                                form.setData('is_active', e.target.checked)
+                            }
                         />
                         Kriteria aktif
                     </label>

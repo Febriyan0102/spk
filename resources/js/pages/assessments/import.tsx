@@ -4,9 +4,21 @@ import type { FormEvent } from 'react';
 import AppLayout from '../../layouts/AppLayout';
 
 type Period = { id: number; name: string };
-type Criterion = { id: number; code: string; name: string; weight: string; parameters_count: number };
+type Criterion = {
+    id: number;
+    code: string;
+    name: string;
+    weight: string;
+    parameters_count: number;
+};
 
-export default function Import({ periods, criteria }: { periods: Period[]; criteria: Criterion[] }) {
+export default function Import({
+    periods,
+    criteria,
+}: {
+    periods: Period[];
+    criteria: Criterion[];
+}) {
     const form = useForm<{
         assessment_period_id: string;
         input_mode: 'rating' | 'raw';
@@ -49,23 +61,40 @@ export default function Import({ periods, criteria }: { periods: Period[]; crite
                 }
             >
                 <div className="max-w-2xl space-y-4">
-                    <div className="rounded-lg border border-zinc-200 border-l-4 border-l-emerald-800 bg-white p-4 text-xs text-zinc-600">
-                        <p className="font-semibold text-zinc-900">Format Excel yang Didukung:</p>
+                    <div className="rounded-lg border border-l-4 border-zinc-200 border-l-emerald-800 bg-white p-4 text-xs text-zinc-600">
+                        <p className="font-semibold text-zinc-900">
+                            Format Excel yang Didukung:
+                        </p>
                         <p className="mt-1 leading-relaxed">
-                            Mendukung workbook penelitian Anda (sheet <code>Data Jurnal</code> / <code>Perhitungan SMART</code>) maupun template standar dengan kolom{' '}
-                            <code>kode_karyawan</code> (atau <code>Kode</code>), <code>nama_karyawan</code>, serta kode kriteria aktif (
-                            {criteria.map((c) => c.code).join(', ') || 'belum ada kriteria'}). Mode nilai mentah otomatis membaca kolom <code>Rata C1..C4</code> jika tersedia.
+                            Mendukung workbook penelitian Anda (sheet{' '}
+                            <code>Data Jurnal</code> /{' '}
+                            <code>Perhitungan SMART</code>) maupun template
+                            standar dengan kolom <code>kode_karyawan</code>{' '}
+                            (atau <code>Kode</code>), <code>nama_karyawan</code>
+                            , serta kode kriteria aktif (
+                            {criteria.map((c) => c.code).join(', ') ||
+                                'belum ada kriteria'}
+                            ). Mode nilai mentah otomatis membaca kolom{' '}
+                            <code>Rata C1..C4</code> jika tersedia.
                         </p>
                     </div>
 
-                    <form onSubmit={submit} className="space-y-4 rounded-lg border border-zinc-200 bg-white p-6">
+                    <form
+                        onSubmit={submit}
+                        className="space-y-4 rounded-lg border border-zinc-200 bg-white p-6"
+                    >
                         <label className="block text-xs font-medium text-zinc-700">
                             Periode Penilaian
                             <select
                                 required
                                 className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                                 value={form.data.assessment_period_id}
-                                onChange={(e) => form.setData('assessment_period_id', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'assessment_period_id',
+                                        e.target.value,
+                                    )
+                                }
                             >
                                 <option value="">Pilih periode terbuka</option>
                                 {periods.map((p) => (
@@ -75,7 +104,9 @@ export default function Import({ periods, criteria }: { periods: Period[]; crite
                                 ))}
                             </select>
                             {form.errors.assessment_period_id && (
-                                <small className="text-red-600">{form.errors.assessment_period_id}</small>
+                                <small className="text-red-600">
+                                    {form.errors.assessment_period_id}
+                                </small>
                             )}
                         </label>
 
@@ -84,10 +115,20 @@ export default function Import({ periods, criteria }: { periods: Period[]; crite
                             <select
                                 className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                                 value={form.data.input_mode}
-                                onChange={(e) => form.setData('input_mode', e.target.value as 'rating' | 'raw')}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'input_mode',
+                                        e.target.value as 'rating' | 'raw',
+                                    )
+                                }
                             >
-                                <option value="rating">Rating Langsung (1–5)</option>
-                                <option value="raw">Nilai Mentah (Konversi Otomatis via Parameter Kriteria)</option>
+                                <option value="rating">
+                                    Rating Langsung (1–5)
+                                </option>
+                                <option value="raw">
+                                    Nilai Mentah (Konversi Otomatis via
+                                    Parameter Kriteria)
+                                </option>
                             </select>
                         </label>
 
@@ -98,9 +139,18 @@ export default function Import({ periods, criteria }: { periods: Period[]; crite
                                 required
                                 accept=".xlsx,.xls,.csv"
                                 className="mt-1.5 block w-full rounded-md border border-zinc-300 p-2 text-xs"
-                                onChange={(e) => form.setData('file', e.target.files?.[0] ?? null)}
+                                onChange={(e) =>
+                                    form.setData(
+                                        'file',
+                                        e.target.files?.[0] ?? null,
+                                    )
+                                }
                             />
-                            {form.errors.file && <small className="text-red-600">{form.errors.file}</small>}
+                            {form.errors.file && (
+                                <small className="text-red-600">
+                                    {form.errors.file}
+                                </small>
+                            )}
                         </label>
 
                         <button

@@ -49,10 +49,16 @@ export default function Edit({
     criteria: CriterionItem[];
 }) {
     const initialRatings = Object.fromEntries(
-        criteria.map((c) => [String(c.id), assessment.scores[String(c.id)]?.rating ?? '']),
+        criteria.map((c) => [
+            String(c.id),
+            assessment.scores[String(c.id)]?.rating ?? '',
+        ]),
     );
     const initialRawValues = Object.fromEntries(
-        criteria.map((c) => [String(c.id), assessment.scores[String(c.id)]?.raw_value ?? '']),
+        criteria.map((c) => [
+            String(c.id),
+            assessment.scores[String(c.id)]?.raw_value ?? '',
+        ]),
     );
 
     const form = useForm<{
@@ -87,13 +93,18 @@ export default function Edit({
                     </Link>
                 }
             >
-                <form onSubmit={submit} className="max-w-2xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6">
+                <form
+                    onSubmit={submit}
+                    className="max-w-2xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6"
+                >
                     <div className="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5">
                         <button
                             type="button"
                             onClick={() => form.setData('input_mode', 'rating')}
                             className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-                                form.data.input_mode === 'rating' ? 'bg-emerald-800 text-white' : 'text-zinc-600 hover:text-zinc-900'
+                                form.data.input_mode === 'rating'
+                                    ? 'bg-emerald-800 text-white'
+                                    : 'text-zinc-600 hover:text-zinc-900'
                             }`}
                         >
                             Edit Rating Langsung (1–5)
@@ -102,7 +113,9 @@ export default function Edit({
                             type="button"
                             onClick={() => form.setData('input_mode', 'raw')}
                             className={`rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-                                form.data.input_mode === 'raw' ? 'bg-emerald-800 text-white' : 'text-zinc-600 hover:text-zinc-900'
+                                form.data.input_mode === 'raw'
+                                    ? 'bg-emerald-800 text-white'
+                                    : 'text-zinc-600 hover:text-zinc-900'
                             }`}
                         >
                             Edit Nilai Mentah (Otomatis)
@@ -112,23 +125,38 @@ export default function Edit({
                     {criteria.map((c) => {
                         const key = String(c.id);
                         const matchedScore =
-                            form.data.input_mode === 'raw' ? previewRating(c.parameters, form.data.raw_values[key] ?? '') : null;
+                            form.data.input_mode === 'raw'
+                                ? previewRating(
+                                      c.parameters,
+                                      form.data.raw_values[key] ?? '',
+                                  )
+                                : null;
 
                         return (
-                            <div key={c.id} className="rounded-md border border-zinc-200 bg-zinc-50/60 p-3.5">
+                            <div
+                                key={c.id}
+                                className="rounded-md border border-zinc-200 bg-zinc-50/60 p-3.5"
+                            >
                                 <label className="block text-xs font-medium text-zinc-800">
                                     {c.code} — {c.name}{' '}
-                                    <span className="text-zinc-500">({c.weight}%)</span>
+                                    <span className="text-zinc-500">
+                                        ({c.weight}%)
+                                    </span>
                                     {form.data.input_mode === 'rating' ? (
                                         <select
                                             className="mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-normal focus:border-emerald-700 focus:outline-none"
                                             required
                                             value={form.data.ratings[key] ?? ''}
                                             onChange={(e) =>
-                                                form.setData('ratings', { ...form.data.ratings, [key]: e.target.value })
+                                                form.setData('ratings', {
+                                                    ...form.data.ratings,
+                                                    [key]: e.target.value,
+                                                })
                                             }
                                         >
-                                            <option value="">Pilih rating</option>
+                                            <option value="">
+                                                Pilih rating
+                                            </option>
                                             {[1, 2, 3, 4, 5].map((n) => (
                                                 <option key={n} value={n}>
                                                     {n}
@@ -141,7 +169,9 @@ export default function Edit({
                                             step="any"
                                             required
                                             className="mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-normal focus:border-emerald-700 focus:outline-none"
-                                            value={form.data.raw_values[key] ?? ''}
+                                            value={
+                                                form.data.raw_values[key] ?? ''
+                                            }
                                             onChange={(e) =>
                                                 form.setData('raw_values', {
                                                     ...form.data.raw_values,
@@ -155,10 +185,14 @@ export default function Edit({
                                     <p className="mt-1.5 text-xs text-zinc-600">
                                         {matchedScore !== null ? (
                                             <span className="font-semibold text-emerald-800">
-                                                Konversi otomatis: Rating {matchedScore}
+                                                Konversi otomatis: Rating{' '}
+                                                {matchedScore}
                                             </span>
                                         ) : (
-                                            <span>Nilai belum cocok dengan rentang parameter kriteria ini.</span>
+                                            <span>
+                                                Nilai belum cocok dengan rentang
+                                                parameter kriteria ini.
+                                            </span>
                                         )}
                                     </p>
                                 )}
@@ -166,15 +200,25 @@ export default function Edit({
                         );
                     })}
 
-                    {form.errors.ratings && <p className="text-xs text-red-600">{form.errors.ratings}</p>}
-                    {form.errors.raw_values && <p className="text-xs text-red-600">{form.errors.raw_values}</p>}
+                    {form.errors.ratings && (
+                        <p className="text-xs text-red-600">
+                            {form.errors.ratings}
+                        </p>
+                    )}
+                    {form.errors.raw_values && (
+                        <p className="text-xs text-red-600">
+                            {form.errors.raw_values}
+                        </p>
+                    )}
 
                     <label className="block text-xs font-medium text-zinc-700">
                         Catatan
                         <textarea
                             className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none"
                             value={form.data.notes}
-                            onChange={(e) => form.setData('notes', e.target.value)}
+                            onChange={(e) =>
+                                form.setData('notes', e.target.value)
+                            }
                         />
                     </label>
 

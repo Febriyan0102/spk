@@ -23,7 +23,9 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
         }
     };
 
-    const totalWeight = criteria.data.filter((c) => c.is_active).reduce((acc, c) => acc + Number(c.weight), 0);
+    const totalWeight = criteria.data
+        .filter((c) => c.is_active)
+        .reduce((acc, c) => acc + Number(c.weight), 0);
 
     return (
         <>
@@ -42,7 +44,9 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
                 }
             >
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3 text-xs">
-                    <span className="text-zinc-600">Total bobot kriteria aktif:</span>
+                    <span className="text-zinc-600">
+                        Total bobot kriteria aktif:
+                    </span>
                     <span
                         className={`rounded px-2.5 py-1 font-semibold tabular-nums ${
                             Math.abs(totalWeight - 100) < 0.01
@@ -56,9 +60,16 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
 
                 <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
                             <tr>
-                                {['Kode', 'Nama Kriteria', 'Bobot', 'Atribut', 'Status', 'Aksi'].map((x) => (
+                                {[
+                                    'Kode',
+                                    'Nama Kriteria',
+                                    'Bobot',
+                                    'Atribut',
+                                    'Status',
+                                    'Aksi',
+                                ].map((x) => (
                                     <th key={x} className="px-4 py-3">
                                         {x}
                                     </th>
@@ -68,10 +79,18 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
                         <tbody className="divide-y divide-zinc-100">
                             {criteria.data.map((c) => (
                                 <tr key={c.id} className="hover:bg-zinc-50">
-                                    <td className="px-4 py-3 font-mono text-xs font-semibold text-emerald-800">{c.code}</td>
-                                    <td className="px-4 py-3 font-medium text-zinc-900">{c.name}</td>
-                                    <td className="px-4 py-3 font-medium tabular-nums text-zinc-700">{c.weight}%</td>
-                                    <td className="px-4 py-3 text-xs capitalize text-zinc-600">{c.attribute_type}</td>
+                                    <td className="px-4 py-3 font-mono text-xs font-semibold text-emerald-800">
+                                        {c.code}
+                                    </td>
+                                    <td className="px-4 py-3 font-medium text-zinc-900">
+                                        {c.name}
+                                    </td>
+                                    <td className="px-4 py-3 font-medium text-zinc-700 tabular-nums">
+                                        {c.weight}%
+                                    </td>
+                                    <td className="px-4 py-3 text-xs text-zinc-600 capitalize">
+                                        {c.attribute_type}
+                                    </td>
                                     <td className="px-4 py-3">
                                         <span
                                             className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${
@@ -84,10 +103,16 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
                                         </span>
                                     </td>
                                     <td className="space-x-3 px-4 py-3 text-xs font-medium">
-                                        <Link className="text-emerald-800 hover:underline" href={`/criteria/${c.id}/edit`}>
+                                        <Link
+                                            className="text-emerald-800 hover:underline"
+                                            href={`/criteria/${c.id}/edit`}
+                                        >
                                             Edit
                                         </Link>
-                                        <Link className="text-zinc-700 hover:underline" href={`/criteria/${c.id}/parameters`}>
+                                        <Link
+                                            className="text-zinc-700 hover:underline"
+                                            href={`/criteria/${c.id}/parameters`}
+                                        >
                                             Parameter
                                         </Link>
                                         <button
@@ -102,7 +127,10 @@ export default function Index({ criteria }: { criteria: Page<Criterion> }) {
                             ))}
                             {criteria.data.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="p-8 text-center text-xs text-zinc-500">
+                                    <td
+                                        colSpan={6}
+                                        className="p-8 text-center text-xs text-zinc-500"
+                                    >
                                         Belum ada kriteria.
                                     </td>
                                 </tr>

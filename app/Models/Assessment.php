@@ -15,16 +15,19 @@ class Assessment extends Model
         return ['assessed_at' => 'datetime'];
     }
 
+    /** @return BelongsTo<AssessmentPeriod, $this> */
     public function period(): BelongsTo
     {
         return $this->belongsTo(AssessmentPeriod::class, 'assessment_period_id');
     }
 
+    /** @return BelongsTo<Employee, $this> */
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
     }
 
+    /** @return HasMany<AssessmentScore, $this> */
     public function scores(): HasMany
     {
         return $this->hasMany(AssessmentScore::class);

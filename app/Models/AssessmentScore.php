@@ -14,11 +14,13 @@ class AssessmentScore extends Model
         return ['raw_value' => 'decimal:4', 'utility' => 'decimal:6', 'weighted_score' => 'decimal:6'];
     }
 
+    /** @return BelongsTo<Assessment, $this> */
     public function assessment(): BelongsTo
     {
         return $this->belongsTo(Assessment::class);
     }
 
+    /** @return BelongsTo<Criteria, $this> */
     public function criterion(): BelongsTo
     {
         return $this->belongsTo(Criteria::class, 'criterion_id');

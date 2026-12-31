@@ -15,13 +15,23 @@ type Page<T> = {
 };
 
 const roleBadges: Record<UserRow['role'], { label: string; cls: string }> = {
-    admin: { label: 'Admin (HRD)', cls: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' },
-    penilai: { label: 'Penilai (Supervisor)', cls: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200' },
-    pimpinan: { label: 'Pimpinan (Kacab)', cls: 'bg-zinc-100 text-zinc-700 ring-1 ring-zinc-200' },
+    admin: {
+        label: 'Admin (HRD)',
+        cls: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200',
+    },
+    penilai: {
+        label: 'Penilai (Supervisor)',
+        cls: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    },
+    pimpinan: {
+        label: 'Pimpinan (Kacab)',
+        cls: 'bg-zinc-100 text-zinc-700 ring-1 ring-zinc-200',
+    },
 };
 
 export default function Index({ users }: { users: Page<UserRow> }) {
-    const currentUserId = usePage<{ auth?: { user?: { id: number } } }>().props.auth?.user?.id;
+    const currentUserId = usePage<{ auth?: { user?: { id: number } } }>().props
+        .auth?.user?.id;
 
     const remove = (id: number) => {
         if (window.confirm('Hapus akun pengguna ini?')) {
@@ -47,9 +57,14 @@ export default function Index({ users }: { users: Page<UserRow> }) {
             >
                 <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
                     <table className="w-full text-left text-sm">
-                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <thead className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
                             <tr>
-                                {['Nama', 'Email', 'Role / Hak Akses', 'Aksi'].map((x) => (
+                                {[
+                                    'Nama',
+                                    'Email',
+                                    'Role / Hak Akses',
+                                    'Aksi',
+                                ].map((x) => (
                                     <th key={x} className="px-4 py-3">
                                         {x}
                                     </th>
@@ -58,18 +73,30 @@ export default function Index({ users }: { users: Page<UserRow> }) {
                         </thead>
                         <tbody className="divide-y divide-zinc-100">
                             {users.data.map((u) => {
-                                const badge = roleBadges[u.role] ?? { label: u.role, cls: 'bg-zinc-100 text-zinc-700' };
+                                const badge = roleBadges[u.role] ?? {
+                                    label: u.role,
+                                    cls: 'bg-zinc-100 text-zinc-700',
+                                };
                                 return (
                                     <tr key={u.id} className="hover:bg-zinc-50">
-                                        <td className="px-4 py-3 font-medium text-zinc-900">{u.name}</td>
-                                        <td className="px-4 py-3 text-xs text-zinc-600">{u.email}</td>
+                                        <td className="px-4 py-3 font-medium text-zinc-900">
+                                            {u.name}
+                                        </td>
+                                        <td className="px-4 py-3 text-xs text-zinc-600">
+                                            {u.email}
+                                        </td>
                                         <td className="px-4 py-3">
-                                            <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}>
+                                            <span
+                                                className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}
+                                            >
                                                 {badge.label}
                                             </span>
                                         </td>
                                         <td className="space-x-3 px-4 py-3 text-xs font-medium">
-                                            <Link className="text-emerald-800 hover:underline" href={`/users/${u.id}/edit`}>
+                                            <Link
+                                                className="text-emerald-800 hover:underline"
+                                                href={`/users/${u.id}/edit`}
+                                            >
                                                 Edit
                                             </Link>
                                             {u.id !== currentUserId && (

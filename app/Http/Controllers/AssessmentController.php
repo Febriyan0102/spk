@@ -68,7 +68,7 @@ class AssessmentController extends Controller
 
         $mode = $data['input_mode'] ?? 'rating';
         $inputs = $mode === 'raw' ? ($data['raw_values'] ?? []) : ($data['ratings'] ?? []);
-        $period = AssessmentPeriod::query()->findOrFail($data['assessment_period_id']);
+        $period = AssessmentPeriod::query()->whereKey($data['assessment_period_id'])->firstOrFail();
 
         $this->assessmentService->create(
             $period,

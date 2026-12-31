@@ -16,11 +16,13 @@ class Criteria extends Model
         return ['weight' => 'decimal:2', 'is_active' => 'boolean'];
     }
 
+    /** @return HasMany<CriterionParameter, $this> */
     public function parameters(): HasMany
     {
         return $this->hasMany(CriterionParameter::class, 'criterion_id')->orderBy('score');
     }
 
+    /** @return HasMany<AssessmentScore, $this> */
     public function assessmentScores(): HasMany
     {
         return $this->hasMany(AssessmentScore::class, 'criterion_id');

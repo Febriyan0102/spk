@@ -31,7 +31,10 @@ export default function FormPage({ employee }: { employee: Employee }) {
         }
     };
 
-    const field = (key: 'employee_code' | 'name' | 'position' | 'branch' | 'phone', label: string) => (
+    const field = (
+        key: 'employee_code' | 'name' | 'position' | 'branch' | 'phone',
+        label: string,
+    ) => (
         <label className="block text-xs font-medium text-zinc-700">
             {label}
             <input
@@ -39,7 +42,11 @@ export default function FormPage({ employee }: { employee: Employee }) {
                 value={String(form.data[key])}
                 onChange={(e) => form.setData(key, e.target.value)}
             />
-            {form.errors[key] && <span className="mt-1 block text-xs text-red-600">{form.errors[key]}</span>}
+            {form.errors[key] && (
+                <span className="mt-1 block text-xs text-red-600">
+                    {form.errors[key]}
+                </span>
+            )}
         </label>
     );
 
@@ -58,7 +65,10 @@ export default function FormPage({ employee }: { employee: Employee }) {
                     </Link>
                 }
             >
-                <form onSubmit={submit} className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6">
+                <form
+                    onSubmit={submit}
+                    className="max-w-xl space-y-4 rounded-lg border border-zinc-200 bg-white p-6"
+                >
                     {field('employee_code', 'Kode Karyawan')}
                     {field('name', 'Nama Karyawan')}
                     {field('position', 'Jabatan')}
@@ -69,7 +79,9 @@ export default function FormPage({ employee }: { employee: Employee }) {
                             type="checkbox"
                             className="rounded border-zinc-300 text-emerald-800"
                             checked={form.data.is_active}
-                            onChange={(e) => form.setData('is_active', e.target.checked)}
+                            onChange={(e) =>
+                                form.setData('is_active', e.target.checked)
+                            }
                         />
                         Karyawan aktif
                     </label>

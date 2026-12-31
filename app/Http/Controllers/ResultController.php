@@ -44,7 +44,7 @@ class ResultController extends Controller
     public function exportPdf(AssessmentPeriod $period): HttpResponse
     {
         $report = $this->reportService->computeForPeriod($period);
-        abort_if($report['results'] === null || $report['results']->isEmpty(), 404, 'Belum ada data penilaian final pada periode ini.');
+        abort_if($report['results'] === null || $report['results'] === [], 404, 'Belum ada data penilaian final pada periode ini.');
 
         $pdf = Pdf::loadView('reports.smart-pdf', [
             'period' => $period,
@@ -59,7 +59,7 @@ class ResultController extends Controller
     public function exportExcel(AssessmentPeriod $period): StreamedResponse
     {
         $report = $this->reportService->computeForPeriod($period);
-        abort_if($report['results'] === null || $report['results']->isEmpty(), 404, 'Belum ada data penilaian final pada periode ini.');
+        abort_if($report['results'] === null || $report['results'] === [], 404, 'Belum ada data penilaian final pada periode ini.');
 
         $spreadsheet = $this->reportService->buildSpreadsheet($period, $report['criteria'], $report['results']);
         $filename = 'laporan-smart-'.Str::slug($period->name).'.xlsx';

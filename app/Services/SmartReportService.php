@@ -19,7 +19,7 @@ class SmartReportService
     ) {}
 
     /**
-     * @return array{criteria: Collection<int, Criteria>, results: Collection<int, array<string, mixed>>|null}
+     * @return array{criteria: Collection<int, Criteria>, results: array<int, array<string, mixed>>|null}
      */
     public function computeForPeriod(AssessmentPeriod $period): array
     {
@@ -54,12 +54,12 @@ class SmartReportService
 
             $calculated = $this->smart->calculate($alternatives, $definitions);
             $employees = $assessments->keyBy(fn ($a) => (string) $a->employee_id);
-            $results = collect($calculated['alternatives'])->map(function ($result, $employeeId) use ($employees) {
+            $results = collect($calculated['alternatives'])->map(function (array $result, int|string $employeeId) use ($employees): array {
                 return [
-                    'employee' => $employees[$employeeId]->employee->only(['id', 'employee_code', 'name']),
+                    'employee' => $employees[(string) $employeeId]->employee->only(['id', 'employee_code', 'name']),
                     ...$result,
                 ];
-            })->values();
+            })->values()->all();
         }
 
         return ['criteria' => $criteria, 'results' => $results];
@@ -67,9 +67,9 @@ class SmartReportService
 
     /**
      * @param  Collection<int, Criteria>  $criteria
-     * @param  Collection<int, array<string, mixed>>  $results
+     * @param  array<int, array<string, mixed>>  $results
      */
-    public function buildSpreadsheet(AssessmentPeriod $period, Collection $criteria, Collection $results): Spreadsheet
+    public function buildSpreadsheet(AssessmentPeriod $period, Collection $criteria, array $results): Spreadsheet
     {
         $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();

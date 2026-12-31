@@ -14,6 +14,7 @@ class CriterionParameter extends Model
         return ['min_value' => 'decimal:4', 'max_value' => 'decimal:4'];
     }
 
+    /** @return BelongsTo<Criteria, $this> */
     public function criterion(): BelongsTo
     {
         return $this->belongsTo(Criteria::class, 'criterion_id');

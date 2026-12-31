@@ -26,10 +26,26 @@ export default function Dashboard({ stats }: Props) {
     const role = user?.role;
 
     const kpis = [
-        { label: 'Total Karyawan', value: stats.employees, note: `${stats.activeEmployees} aktif` },
-        { label: 'Kriteria Aktif', value: stats.criteria, note: 'Metode SMART' },
-        { label: 'Periode Penilaian', value: stats.periods, note: 'Siklus evaluasi' },
-        { label: 'Data Penilaian', value: stats.assessments, note: 'Tercatat di sistem' },
+        {
+            label: 'Total Karyawan',
+            value: stats.employees,
+            note: `${stats.activeEmployees} aktif`,
+        },
+        {
+            label: 'Kriteria Aktif',
+            value: stats.criteria,
+            note: 'Metode SMART',
+        },
+        {
+            label: 'Periode Penilaian',
+            value: stats.periods,
+            note: 'Siklus evaluasi',
+        },
+        {
+            label: 'Data Penilaian',
+            value: stats.assessments,
+            note: 'Tercatat di sistem',
+        },
     ];
 
     const links = [
@@ -101,11 +117,15 @@ export default function Dashboard({ stats }: Props) {
                 <div className="grid divide-y divide-zinc-200 overflow-hidden rounded-lg border border-zinc-200 bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
                     {kpis.map((item) => (
                         <div key={item.label} className="p-5">
-                            <p className="text-xs font-medium text-zinc-500">{item.label}</p>
-                            <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums text-zinc-900">
+                            <p className="text-xs font-medium text-zinc-500">
+                                {item.label}
+                            </p>
+                            <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900 tabular-nums">
                                 {item.value}
                             </p>
-                            <p className="mt-1 text-xs text-zinc-400">{item.note}</p>
+                            <p className="mt-1 text-xs text-zinc-400">
+                                {item.note}
+                            </p>
                         </div>
                     ))}
                 </div>
@@ -113,18 +133,38 @@ export default function Dashboard({ stats }: Props) {
                 <div className="rounded-lg border border-zinc-200 bg-white p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 className="text-sm font-semibold text-zinc-900">Komposisi Bobot Kriteria Penelitian</h2>
+                            <h2 className="text-sm font-semibold text-zinc-900">
+                                Komposisi Bobot Kriteria Penelitian
+                            </h2>
                             <p className="text-xs text-zinc-500">
                                 Total bobot kriteria metode SMART wajib 100%
                             </p>
                         </div>
-                        <span className="text-xs font-semibold tabular-nums text-emerald-800">Total: 100%</span>
+                        <span className="text-xs font-semibold text-emerald-800 tabular-nums">
+                            Total: 100%
+                        </span>
                     </div>
                     <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                        <div className="bg-emerald-800" style={{ width: '35%' }} title="C1: 35%" />
-                        <div className="bg-emerald-600" style={{ width: '25%' }} title="C2: 25%" />
-                        <div className="bg-amber-600" style={{ width: '20%' }} title="C3: 20%" />
-                        <div className="bg-zinc-600" style={{ width: '20%' }} title="C4: 20%" />
+                        <div
+                            className="bg-emerald-800"
+                            style={{ width: '35%' }}
+                            title="C1: 35%"
+                        />
+                        <div
+                            className="bg-emerald-600"
+                            style={{ width: '25%' }}
+                            title="C2: 25%"
+                        />
+                        <div
+                            className="bg-amber-600"
+                            style={{ width: '20%' }}
+                            title="C3: 20%"
+                        />
+                        <div
+                            className="bg-zinc-600"
+                            style={{ width: '20%' }}
+                            title="C4: 20%"
+                        />
                     </div>
                     <div className="mt-3 grid gap-2 text-xs text-zinc-600 sm:grid-cols-2 lg:grid-cols-4">
                         <div className="flex items-center gap-2">
@@ -147,7 +187,7 @@ export default function Dashboard({ stats }: Props) {
                 </div>
 
                 <div>
-                    <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                    <h2 className="mb-3 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
                         Menu Tersedia ({user?.name})
                     </h2>
                     <div className="grid gap-3 md:grid-cols-2">
@@ -161,7 +201,9 @@ export default function Dashboard({ stats }: Props) {
                                     <p className="text-sm font-semibold text-zinc-900 group-hover:text-emerald-800">
                                         {item.title}
                                     </p>
-                                    <p className="mt-1 text-xs leading-relaxed text-zinc-500">{item.desc}</p>
+                                    <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+                                        {item.desc}
+                                    </p>
                                 </div>
                                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-emerald-700" />
                             </Link>

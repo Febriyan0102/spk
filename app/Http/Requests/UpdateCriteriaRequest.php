@@ -7,11 +7,16 @@ use Illuminate\Validation\Rule;
 
 class UpdateCriteriaRequest extends FormRequest
 {
-    public function authorize(): bool { return true; }
+    public function authorize(): bool
+    {
+        return true;
+    }
 
+    /** @return array<string, mixed> */
     public function rules(): array
     {
         $criteria = $this->route('criterion');
+
         return [
             'code' => ['required', 'string', 'max:10', Rule::unique('criteria', 'code')->ignore($criteria)],
             'name' => ['required', 'string', 'max:150'],

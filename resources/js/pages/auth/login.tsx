@@ -26,16 +26,18 @@ export default function Login() {
         <>
             <Head title="Masuk — SPK SMART" />
             <main className="flex min-h-screen flex-col items-center justify-center bg-[#F7F8FA] p-4 text-zinc-900">
-                <div className="w-full max-w-md rounded-lg border border-zinc-200 border-t-4 border-t-emerald-800 bg-white p-7 shadow-xs">
+                <div className="w-full max-w-md rounded-lg border border-t-4 border-zinc-200 border-t-emerald-800 bg-white p-7 shadow-xs">
                     <div className="flex items-center gap-3">
                         <div className="flex h-9 w-9 items-center justify-center rounded-md bg-emerald-800 text-white">
                             <Building2 className="h-4 w-4" />
                         </div>
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                            <p className="text-xs font-semibold tracking-wider text-emerald-800 uppercase">
                                 AJB Bumiputera 1912
                             </p>
-                            <p className="text-xs text-zinc-500">Wilayah Jambi · SPK SMART</p>
+                            <p className="text-xs text-zinc-500">
+                                Wilayah Jambi · SPK SMART
+                            </p>
                         </div>
                     </div>
 
@@ -43,7 +45,8 @@ export default function Login() {
                         Masuk ke Sistem Penilaian
                     </h1>
                     <p className="mt-1 text-xs text-zinc-500">
-                        Penilaian Kinerja Karyawan Sales Terbaik menggunakan metode SMART.
+                        Penilaian Kinerja Karyawan Sales Terbaik menggunakan
+                        metode SMART.
                     </p>
 
                     <form onSubmit={submit} className="mt-5 space-y-4">
@@ -55,11 +58,15 @@ export default function Login() {
                                 autoFocus
                                 className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none"
                                 value={form.data.email}
-                                onChange={(e) => form.setData('email', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('email', e.target.value)
+                                }
                                 placeholder="nama@spk.test"
                             />
                             {form.errors.email && (
-                                <small className="mt-1 block text-red-600">{form.errors.email}</small>
+                                <small className="mt-1 block text-red-600">
+                                    {form.errors.email}
+                                </small>
                             )}
                         </label>
 
@@ -70,11 +77,15 @@ export default function Login() {
                                 required
                                 className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-none"
                                 value={form.data.password}
-                                onChange={(e) => form.setData('password', e.target.value)}
+                                onChange={(e) =>
+                                    form.setData('password', e.target.value)
+                                }
                                 placeholder="••••••••"
                             />
                             {form.errors.password && (
-                                <small className="mt-1 block text-red-600">{form.errors.password}</small>
+                                <small className="mt-1 block text-red-600">
+                                    {form.errors.password}
+                                </small>
                             )}
                         </label>
 
@@ -83,7 +94,9 @@ export default function Login() {
                                 type="checkbox"
                                 className="rounded border-zinc-300 text-emerald-800 focus:ring-emerald-700"
                                 checked={form.data.remember}
-                                onChange={(e) => form.setData('remember', e.target.checked)}
+                                onChange={(e) =>
+                                    form.setData('remember', e.target.checked)
+                                }
                             />
                             Ingat sesi saya
                         </label>
@@ -99,7 +112,11 @@ export default function Login() {
 
                     <div className="mt-6 border-t border-zinc-200 pt-4 text-xs text-zinc-500">
                         <p className="font-medium text-zinc-700">
-                            Akun Demo (password: <code className="rounded bg-zinc-100 px-1 py-0.5">password</code>):
+                            Akun Demo (password:{' '}
+                            <code className="rounded bg-zinc-100 px-1 py-0.5">
+                                password
+                            </code>
+                            ):
                         </p>
                         <div className="mt-2 grid grid-cols-3 gap-1.5">
                             {[

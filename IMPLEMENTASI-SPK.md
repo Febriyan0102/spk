@@ -17,18 +17,19 @@ Project ini dibangun dari Laravel 13 + Inertia 3 + React 19 starter yang diungga
 
 ## Data penelitian yang telah dicatat dari Excel acuan
 
-| Kode | Kriteria | Bobot | Atribut |
-|---|---|---:|---|
-| C1 | Pencapaian Target Penjualan | 35% | Benefit |
-| C2 | Pencapaian Target Pelanggan Baru | 25% | Benefit |
-| C3 | Kualitas Pelayanan kepada Pelanggan | 20% | Benefit |
-| C4 | Disiplin Kerja | 20% | Benefit |
+| Kode | Kriteria                            | Bobot | Atribut |
+| ---- | ----------------------------------- | ----: | ------- |
+| C1   | Pencapaian Target Penjualan         |   35% | Benefit |
+| C2   | Pencapaian Target Pelanggan Baru    |   25% | Benefit |
+| C3   | Kualitas Pelayanan kepada Pelanggan |   20% | Benefit |
+| C4   | Disiplin Kerja                      |   20% | Benefit |
 
 Kriteria belum di-seed otomatis; masukkan empat kriteria di atas melalui halaman Kriteria. Parameter/rentang skala dari workbook tidak tersedia di paket source ini, sehingga tidak dibuat-buat. Masukkan parameter sesuai lembar Excel yang menjadi acuan penelitian.
 
 ## Rumus yang dipakai oleh SmartService
 
 Utility skala 0–100:
+
 - Benefit: `(nilai - minimum) / (maksimum - minimum) × 100`.
 - Cost: `(maksimum - nilai) / (maksimum - minimum) × 100`.
 - Skor terbobot: `utility × bobot / 100`.

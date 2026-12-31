@@ -63,7 +63,11 @@ export default function AppLayout({
             return url === '/';
         }
         const prefix = matchPrefix ?? href;
-        return url === prefix || url.startsWith(`${prefix}/`) || url.startsWith(`${prefix}?`);
+        return (
+            url === prefix ||
+            url.startsWith(`${prefix}/`) ||
+            url.startsWith(`${prefix}?`)
+        );
     };
 
     const groups: { heading: string; items: NavItem[] }[] = [
@@ -78,8 +82,16 @@ export default function AppLayout({
             heading: 'Master Data',
             items: [
                 { label: 'Data Karyawan', href: '/employees', icon: Users },
-                { label: 'Kriteria & Parameter', href: '/criteria', icon: SlidersHorizontal },
-                { label: 'Periode Penilaian', href: '/periods', icon: CalendarRange },
+                {
+                    label: 'Kriteria & Parameter',
+                    href: '/criteria',
+                    icon: SlidersHorizontal,
+                },
+                {
+                    label: 'Periode Penilaian',
+                    href: '/periods',
+                    icon: CalendarRange,
+                },
             ],
         });
     }
@@ -88,16 +100,31 @@ export default function AppLayout({
         groups.push({
             heading: 'Penilaian',
             items: [
-                { label: 'Data Penilaian', href: '/assessments', icon: ClipboardCheck, matchPrefix: '/assessments' },
-                { label: 'Input Penilaian', href: '/assessments/create', icon: PlusCircle },
-                { label: 'Import Excel', href: '/assessments/import', icon: FileSpreadsheet },
+                {
+                    label: 'Data Penilaian',
+                    href: '/assessments',
+                    icon: ClipboardCheck,
+                    matchPrefix: '/assessments',
+                },
+                {
+                    label: 'Input Penilaian',
+                    href: '/assessments/create',
+                    icon: PlusCircle,
+                },
+                {
+                    label: 'Import Excel',
+                    href: '/assessments/import',
+                    icon: FileSpreadsheet,
+                },
             ],
         });
     }
 
     groups.push({
         heading: 'Laporan',
-        items: [{ label: 'Hasil & Ranking SMART', href: '/results', icon: Trophy }],
+        items: [
+            { label: 'Hasil & Ranking SMART', href: '/results', icon: Trophy },
+        ],
     });
 
     if (user?.role === 'admin') {
@@ -115,8 +142,12 @@ export default function AppLayout({
                         <Building2 className="h-4 w-4" />
                     </div>
                     <div className="leading-tight">
-                        <p className="text-sm font-semibold tracking-tight text-zinc-900">SPK SMART</p>
-                        <p className="text-[11px] text-zinc-500">AJB Bumiputera 1912</p>
+                        <p className="text-sm font-semibold tracking-tight text-zinc-900">
+                            SPK SMART
+                        </p>
+                        <p className="text-[11px] text-zinc-500">
+                            AJB Bumiputera 1912
+                        </p>
                     </div>
                 </Link>
                 <button
@@ -131,7 +162,7 @@ export default function AppLayout({
             <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
                 {groups.map((group) => (
                     <div key={group.heading}>
-                        <p className="px-2.5 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                        <p className="px-2.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
                             {group.heading}
                         </p>
                         <div className="mt-1.5 space-y-0.5">
@@ -141,8 +172,12 @@ export default function AppLayout({
                                     item.href === '/assessments'
                                         ? url === '/assessments' ||
                                           (url.startsWith('/assessments/') &&
-                                              !url.startsWith('/assessments/create') &&
-                                              !url.startsWith('/assessments/import'))
+                                              !url.startsWith(
+                                                  '/assessments/create',
+                                              ) &&
+                                              !url.startsWith(
+                                                  '/assessments/import',
+                                              ))
                                         : isActive(item.href, item.matchPrefix);
 
                                 return (
@@ -156,7 +191,9 @@ export default function AppLayout({
                                                 : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
                                         }`}
                                     >
-                                        <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-emerald-700' : 'text-zinc-400'}`} />
+                                        <Icon
+                                            className={`h-4 w-4 shrink-0 ${active ? 'text-emerald-700' : 'text-zinc-400'}`}
+                                        />
                                         <span>{item.label}</span>
                                     </Link>
                                 );
@@ -173,8 +210,12 @@ export default function AppLayout({
                             {user.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-semibold text-zinc-900">{user.name}</p>
-                            <p className="truncate text-[11px] text-zinc-500">{roleLabel[user.role] ?? user.role}</p>
+                            <p className="truncate text-xs font-semibold text-zinc-900">
+                                {user.name}
+                            </p>
+                            <p className="truncate text-[11px] text-zinc-500">
+                                {roleLabel[user.role] ?? user.role}
+                            </p>
                         </div>
                     </div>
                     <button
@@ -192,12 +233,19 @@ export default function AppLayout({
 
     return (
         <div className="flex min-h-screen bg-[#F7F8FA] text-zinc-900">
-            <aside className="hidden w-60 shrink-0 lg:block">{sidebarContent}</aside>
+            <aside className="hidden w-60 shrink-0 lg:block">
+                {sidebarContent}
+            </aside>
 
             {mobileOpen && (
                 <div className="fixed inset-0 z-50 flex lg:hidden">
-                    <div className="fixed inset-0 bg-zinc-950/40" onClick={() => setMobileOpen(false)} />
-                    <aside className="relative z-10 w-60 max-w-[80vw]">{sidebarContent}</aside>
+                    <div
+                        className="fixed inset-0 bg-zinc-950/40"
+                        onClick={() => setMobileOpen(false)}
+                    />
+                    <aside className="relative z-10 w-60 max-w-[80vw]">
+                        {sidebarContent}
+                    </aside>
                 </div>
             )}
 
@@ -213,11 +261,21 @@ export default function AppLayout({
                                 <Menu className="h-5 w-5" />
                             </button>
                             <div>
-                                <h1 className="text-lg font-semibold tracking-tight text-zinc-900 lg:text-xl">{title}</h1>
-                                {subtitle && <p className="text-xs text-zinc-500">{subtitle}</p>}
+                                <h1 className="text-lg font-semibold tracking-tight text-zinc-900 lg:text-xl">
+                                    {title}
+                                </h1>
+                                {subtitle && (
+                                    <p className="text-xs text-zinc-500">
+                                        {subtitle}
+                                    </p>
+                                )}
                             </div>
                         </div>
-                        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+                        {actions && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                {actions}
+                            </div>
+                        )}
                     </div>
                 </header>
 

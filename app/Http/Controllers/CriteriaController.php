@@ -16,19 +16,27 @@ class CriteriaController extends Controller
         return Inertia::render('criteria/index', ['criteria' => Criteria::query()->with('parameters')->orderBy('sort_order')->orderBy('code')->paginate(10)]);
     }
 
-    public function create(): Response { return Inertia::render('criteria/form', ['criterion' => null]); }
+    public function create(): Response
+    {
+        return Inertia::render('criteria/form', ['criterion' => null]);
+    }
 
     public function store(StoreCriteriaRequest $request): RedirectResponse
     {
         Criteria::create($request->validated());
+
         return to_route('criteria.index')->with('success', 'Kriteria berhasil ditambahkan.');
     }
 
-    public function edit(Criteria $criterion): Response { return Inertia::render('criteria/form', ['criterion' => $criterion]); }
+    public function edit(Criteria $criterion): Response
+    {
+        return Inertia::render('criteria/form', ['criterion' => $criterion]);
+    }
 
     public function update(UpdateCriteriaRequest $request, Criteria $criterion): RedirectResponse
     {
         $criterion->update($request->validated());
+
         return to_route('criteria.index')->with('success', 'Kriteria berhasil diperbarui.');
     }
 
@@ -38,6 +46,7 @@ class CriteriaController extends Controller
             return to_route('criteria.index')->with('error', 'Kriteria sudah dipakai pada penilaian dan tidak dapat dihapus.');
         }
         $criterion->delete();
+
         return to_route('criteria.index')->with('success', 'Kriteria berhasil dihapus.');
     }
 }
